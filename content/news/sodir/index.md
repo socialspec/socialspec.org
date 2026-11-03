@@ -1,6 +1,6 @@
 ---
 layout: post
-created_at: 2026-11-03T12:00:00-08:00
+created_at: 2026-11-03T12:30:00-08:00
 title: "App Spotlight: Social Browser"
 description: |
   A SocialSpec profile browser by the makers of Downread.
