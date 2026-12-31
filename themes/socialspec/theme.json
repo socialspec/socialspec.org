@@ -1,8 +1,9 @@
 {
   "name": "SocialSpec",
   "description": "The socialspec.org portfolio theme.",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "config": {
+    "url": "https://socialspec.org",
     "layouts_dir": "layouts",
     "fragments_dir": "fragments",
     "plugins_dir": "plugins",

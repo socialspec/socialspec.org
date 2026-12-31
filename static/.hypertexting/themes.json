@@ -1,0 +1,12 @@
+{
+  "SocialSpec": {
+    "default": true,
+    "latest": "0.1.5",
+    "versions": {
+      "0.1.5": {
+        "sha256": "acf99505a0365e840a5d1ceb73670840071d506543063f9c22ccca006d5ee793",
+        "url": "/.hypertexting/themes/SocialSpec/SocialSpec_v0.1.5.zip"
+      }
+    }
+  }
+}

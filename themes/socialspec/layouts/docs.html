@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang='en'>
+    <head>
+        <meta ht-include='fragments/head'>
+        <style ht-pipe='from "style.component" as css' id='components'></style>
+        <style id='layout'>
+            .docs-page { background: var(--color-cream); }
+            .docs-shell { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 48px; width: var(--container-width); margin-inline: auto; padding-block: 24px 88px; }
+            .docs-hero { grid-column: 2; grid-row: 1; display: grid; gap: 16px; margin-bottom: 48px; }
+            .docs-hero h1 { font-size: clamp(2.3rem, 4vw, 3rem); line-height: 1.08; }
+            .docs-hero > p:last-child { color: var(--color-slate); line-height: 1.6; }
+            .docs-toc { grid-column: 1; grid-row: 1 / 3; align-self: start; position: sticky; top: 32px; font-size: .8rem; }
+            .docs-toc > p { font-family: var(--font-condensed); font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+            .docs-toc menu, .docs-toc ul { padding: 0; margin: 0; }
+            .docs-toc ul { display: grid; list-style: none; }
+            .docs-toc a { display: block; padding: 9px 0 9px 14px; border-left: 2px solid var(--color-line); text-decoration: none; }
+            .docs-toc ul ul a { padding-left: 28px; }
+            .docs-toc a:hover, .docs-toc a:focus-visible { border-color: var(--spec-color); color: var(--spec-color-ink); }
+            @media (min-width: 800px) {
+                .docs-toc a { position: relative; transition: border-color 350ms ease; }
+                .docs-toc a::before { content: ''; position: absolute; inset: 0 auto 0 -2px; width: 4px; background: var(--spec-color); transform: scaleX(0.5); transform-origin: left; opacity: 0; transition: transform 350ms ease, opacity 350ms ease; }
+                .docs-toc a:hover::before, .docs-toc a:focus-visible::before { transform: scaleX(1); opacity: 1; }
+            }
+            main > article.docs-content { grid-column: 2; grid-row: 2; min-width: 0; padding: 0; }
+            .docs-content section { scroll-margin-top: 32px; padding-block: 32px; border-top: 1px solid var(--color-line); }
+            .docs-content section:first-child { padding-top: 0; border-top: 0; }
+            .docs-content section:last-child { padding-bottom: 0; }
+            main > article.docs-content h2 { margin: 0 0 20px; font-size: 2rem; line-height: 1.08; }
+            main > article.docs-content h3 { margin: 24px 0 12px; }
+            main > article.docs-content p { margin: 0 0 16px; line-height: 1.65; }
+            .docs-content p:last-child { margin-bottom: 0; }
+            .docs-content code { overflow-wrap: anywhere; }
+            .docs-content :not(pre) > code { padding: 2px 4px; border-radius: 3px; background: var(--spec-color-bg); }
+            main > article.docs-content pre { box-sizing: border-box; max-width: 100%; overflow-x: auto; margin: 20px 0; padding: 20px 24px; border-radius: 14px; font-size: .78rem; line-height: 1.7; color: #a1e3c1; }
+            .docs-content pre code { white-space: pre; overflow-wrap: normal; }
+            .docs-content pre code .ln { display: none; }
+            main > article.docs-content .docs-steps { counter-reset: step; list-style: none; padding: 0; margin: 20px 0 24px; gap: 12px; }
+            .docs-steps > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: baseline; gap: 12px; counter-increment: step; }
+            .docs-steps > li::before { content: counter(step); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--spec-color-ink); color: var(--color-white); font-size: .75rem; font-weight: 600; }
+            main > article.docs-content .docs-steps p { margin-bottom: 0; }
+            .docs-definitions { margin: 20px 0 0; }
+            .docs-definitions > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 28px; padding-block: 20px; border-top: 1px solid var(--color-line); }
+            .docs-definitions > div:last-child { border-bottom: 1px solid var(--color-line); }
+            .docs-definitions dt { font-weight: 600; line-height: 1.5; overflow-wrap: anywhere; }
+            .docs-definitions dd { margin: 0; min-width: 0; line-height: 1.65; font-size: .9rem; }
+            main > article.docs-content .docs-definitions p { margin-bottom: 8px; }
+            .docs-definitions dd > a { display: inline-block; color: var(--spec-color-ink); text-underline-offset: 3px; }
+            main > article.docs-content .docs-action { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 0 8px; padding: 10px 18px; border-radius: 8px; background: var(--spec-color-ink); color: var(--color-white); text-decoration: none; font-weight: 600; }
+            .docs-skip { position: absolute; z-index: 10; left: 16px; top: -80px; padding: 12px 16px; background: var(--color-ink); color: white; }
+            .docs-skip:focus { top: 12px; }
+            .docs-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+            .docs-page a:focus-visible { outline: 2px solid var(--spec-color-ink); outline-offset: 4px; }
+            @media (max-width: 1066px) { .docs-shell { grid-template-columns: 160px minmax(0, 1fr); column-gap: 32px; } }
+            @media (max-width: 799px) {
+                .docs-shell { display: block; padding-block: 16px 56px; }
+                .docs-hero { margin-bottom: 28px; }
+                .docs-toc { position: static; margin-bottom: 36px; }
+                .docs-toc ul { display: grid; gap: 4px; }
+                .docs-toc a { padding: 8px 0; border-left: 0; border-bottom: 1px solid var(--color-line); }
+                .docs-toc ul ul a { padding-left: 14px; }
+                .docs-content section { scroll-margin-top: 20px; }
+                .docs-definitions > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+                .docs-definitions dd { font-size: 1rem; }
+                main > article.docs-content pre { padding: 16px; }
+            }
+            @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .docs-toc a, .docs-toc a::before { transition: none; } }
+
+            /* Docs authored as Markdown: style its native headings and lists. */
+            .docs-content > h2 { scroll-margin-top: 32px; }
+            heading-links { display: none; }
+            .docs-content .heading-link { color: inherit; vertical-align: baseline; text-decoration: none; opacity: 0; }
+            .docs-content :is(h2, h3, h4, h5, h6):hover > .heading-link, .docs-content .heading-link:focus-visible { opacity: 1; }
+            @media (hover: none) { .docs-content .heading-link { opacity: 1; } }
+            main > article.docs-content > h2 { padding-bottom: 16px; border-bottom: 1px solid var(--color-line); }
+            main > article.docs-content > h2:not(:first-child) { margin-top: 32px; }
+            main > article.docs-content > ol { grid-template-columns: minmax(0, 1fr); counter-reset: md-step; list-style: none; padding: 0; margin: 20px 0 24px; }
+            .docs-content > ol > li { position: relative; min-width: 0; padding-inline-start: 40px; min-height: 26px; line-height: calc(1em * 1.65); counter-increment: md-step; }
+            .docs-content > ol > li + li { margin-top: 12px; }
+            .docs-content > ol > li::before { content: counter(md-step); position: absolute; inset-inline-start: 0; inset-block-start: calc((1.65rem - 26px) / 2); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--spec-color-ink); color: var(--color-white); font-size: .75rem; line-height: 1; font-weight: 600; }
+            .docs-content > dl:not(.docs-definitions) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); column-gap: 28px; margin: 20px 0 0; }
+            .docs-content > dl:not(.docs-definitions) > :is(dt, dd) { margin: 0; padding-block: 20px; border-top: 1px solid var(--color-line); overflow-wrap: anywhere; }
+            .docs-content > dl:not(.docs-definitions) > dt { font-weight: 600; line-height: 1.5; }
+            .docs-content > dl:not(.docs-definitions) > dd { min-width: 0; line-height: 1.65; font-size: .9rem; }
+            details-list { display: block; margin: 20px 0 0; }
+            details-list > dl { margin: 0; }
+            details-list > dl > dt, details-list > details { border-top: 1px solid var(--color-line); padding-block: 20px; }
+            details-list > dl > dt, details-list summary { font-weight: 600; }
+            details-list > dl > dd { margin: 0 0 20px; }
+            details-list summary { cursor: pointer; }
+            details-list summary:focus-visible { outline: 2px solid var(--spec-color-ink); outline-offset: 4px; }
+            details-list .details-list-content { padding-top: 16px; line-height: 1.65; }
+            .docs-content details-list :is(dl dl, .details-list-content dl) > dd > p { margin-bottom: 4px; }
+            .docs-content details-list :is(dl dl, .details-list-content dl) > dd > pre { margin: 4px 0 12px; padding: 8px 12px; border-radius: 8px; line-height: 1.45; }
+            .docs-content .docs-learn-more { display: table; margin-top: 8px; color: var(--spec-color-ink); text-underline-offset: 3px; }
+            main > article.docs-content > #troubleshooting + p + p > a:only-child { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 0 8px; padding: 10px 18px; border-radius: 8px; background: var(--spec-color-ink); color: var(--color-white); text-decoration: none; font-weight: 600; }
+            @media (max-width: 799px) {
+                .docs-content > h2 { scroll-margin-top: 20px; }
+                .docs-content > dl:not(.docs-definitions) { grid-template-columns: minmax(0, 1fr); }
+                .docs-content > dl:not(.docs-definitions) > dt { padding-bottom: 4px; }
+                .docs-content > dl:not(.docs-definitions) > dd { padding-top: 4px; border-top: 0; font-size: 1rem; }
+            }
+        </style>
+        <script src='/js/auto-toc.js' defer></script>
+        <script src='/js/heading-links.js' defer></script>
+        <script src='/js/details-list.js' defer></script>
+    </head>
+    <body ht-apply class='docs-page' data-brand='${ site.brand, theme.data.brand.id }'>
+        <a class='docs-skip' href='#docs-content'>Skip to documentation</a>
+        <header data-color-scheme='cream'>
+            <nav ht-include='fragments/nav'></nav>
+        </header>
+        <main class='docs-shell'>
+            <header class='docs-hero'>
+                <p class='eyebrow'>Documentation</p>
+                <h1 ht-apply>${ page.title }</h1>
+                <p ht-apply>${ page.description }</p>
+            </header>
+            <nav class='docs-toc' aria-label='On this page'>
+                <p>On this page</p>
+                <auto-toc scope='#docs-content' selectors='h2, h3'></auto-toc>
+            </nav>
+            <article ht-apply id='docs-content' class='docs-content'>
+                ${ markdown(page.content) }
+            </article>
+            <heading-links></heading-links>
+        </main>
+        <footer ht-include='fragments/footer'></footer>
+    </body>
+</html>
